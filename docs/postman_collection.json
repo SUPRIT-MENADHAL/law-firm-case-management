@@ -1,0 +1,45 @@
+{
+  "info": { "name": "Law Firm Case Management", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        { "name": "Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth","login"] }, "body": { "mode": "raw", "raw": "{\"email\":\"admin@lawfirm.demo\",\"password\":\"Demo@12345\"}" } } },
+        { "name": "Register", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth","register"] }, "body": { "mode": "raw", "raw": "{\"name\":\"New Client\",\"email\":\"new@x.com\",\"password\":\"Demo@12345\"}" } } },
+        { "name": "Me", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth","me"] } } },
+        { "name": "Update profile", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": { "raw": "{{baseUrl}}/auth/profile", "host": ["{{baseUrl}}"], "path": ["auth","profile"] }, "body": { "mode": "raw", "raw": "{\"name\":\"New Name\",\"phone\":\"+91-99999-99999\"}" } } },
+        { "name": "Change password", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": { "raw": "{{baseUrl}}/auth/change-password", "host": ["{{baseUrl}}"], "path": ["auth","change-password"] }, "body": { "mode": "raw", "raw": "{\"currentPassword\":\"Demo@12345\",\"newPassword\":\"NewPass@123\"}" } } }
+      ]
+    },
+    {
+      "name": "Cases",
+      "item": [
+        { "name": "List cases", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/cases?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["cases"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "10" }] } } },
+        { "name": "Get case", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/cases/:id", "host": ["{{baseUrl}}"], "path": ["cases", ":id"] } } },
+        { "name": "Create case", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": { "raw": "{{baseUrl}}/cases", "host": ["{{baseUrl}}"], "path": ["cases"] }, "body": { "mode": "raw", "raw": "{\"title\":\"Demo case\",\"caseType\":\"civil\",\"client\":\"USER_ID\",\"priority\":\"medium\",\"courtName\":\"District Court\"}" } } },
+        { "name": "Set status", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": { "raw": "{{baseUrl}}/cases/:id/status", "host": ["{{baseUrl}}"], "path": ["cases", ":id", "status"] }, "body": { "mode": "raw", "raw": "{\"status\":\"in_progress\"}" } } },
+        { "name": "Assign lawyer", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": { "raw": "{{baseUrl}}/cases/:id/assign-lawyer", "host": ["{{baseUrl}}"], "path": ["cases", ":id", "assign-lawyer"] }, "body": { "mode": "raw", "raw": "{\"lawyerId\":\"LAWYER_ID\"}" } } }
+      ]
+    },
+    {
+      "name": "Documents",
+      "item": [
+        { "name": "Upload", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "multipart/form-data" }], "url": { "raw": "{{baseUrl}}/documents/upload", "host": ["{{baseUrl}}"], "path": ["documents","upload"] }, "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file" }, { "key": "case", "value": "CASE_ID" }, { "key": "visibility", "value": "internal" }] } } },
+        { "name": "List for case", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/documents/case/:caseId", "host": ["{{baseUrl}}"], "path": ["documents","case",":caseId"] } } }
+      ]
+    },
+    {
+      "name": "AI",
+      "item": [
+        { "name": "Status", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/ai/status", "host": ["{{baseUrl}}"], "path": ["ai","status"] } } },
+        { "name": "Summarize document", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": { "raw": "{{baseUrl}}/ai/summarize-document", "host": ["{{baseUrl}}"], "path": ["ai","summarize-document"] }, "body": { "mode": "raw", "raw": "{\"documentId\":\"DOCUMENT_ID\"}" } } },
+        { "name": "Ask case", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": { "raw": "{{baseUrl}}/ai/ask-case", "host": ["{{baseUrl}}"], "path": ["ai","ask-case"] }, "body": { "mode": "raw", "raw": "{\"caseId\":\"CASE_ID\",\"question\":\"What are the important dates in this case?\"}" } } }
+      ]
+    }
+  ]
+}

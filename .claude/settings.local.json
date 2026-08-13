@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"require\\('./src/app.js'\\)\")",
+      "Bash(npx jest *)",
+      "Bash(MONGODB_URI=mongodb://127.0.0.1:1/test JWT_SECRET=test timeout 3 node src/server.js)",
+      "Bash(npm install *)",
+      "Bash(npx vite *)",
+      "Bash(npm run *)",
+      "Bash(where mongod *)",
+      "Bash(findstr \"27017\")",
+      "Bash(sc query *)",
+      "Bash(findstr STATE)"
+    ]
+  }
+}
